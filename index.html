@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DADIE FIT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0D0D0D" />
+  <title>DADIE FIT</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root{--bg:#0D0D0D;--card:#111111;--card2:#1A1A1A;--border:#1C1C1C;--accent:#fff;--accent2:#ddd;--text:#fff;--sub:#555;--sub2:#383838}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;background:var(--bg);overflow:hidden}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:var(--text)}
+    #app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:430px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden}
+
+    .ct{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+    .ct::-webkit-scrollbar{display:none}
+    .bn{height:82px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-around;padding-top:12px;flex-shrink:0}
+    .bnt{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:none;color:var(--sub2);padding:0 22px;transition:color .15s;font-family:inherit}
+    .bnt.on{color:#fff}
+    .bnt svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;fill:none}
+    .bnt-l{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+    /* PLAYER */
+    .pl{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
+    .pl-top{padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .pl-quit{background:var(--card);border:1px solid var(--border);color:var(--sub);font-size:12px;font-weight:700;letter-spacing:1px;padding:8px 16px;border-radius:10px;cursor:pointer;font-family:inherit}
+    .pl-prog-bar{height:3px;background:var(--card);margin:16px 20px 0;border-radius:3px;overflow:hidden;flex-shrink:0}
+    .pl-prog-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s ease}
+    .pl-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+    .pl-phase{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;transition:color .3s}
+    .pl-phase.work{color:#fff}
+    .pl-phase.rest{color:#FFA726}
+    .pl-phase.done{color:#4CAF50}
+    .pl-exname{font-size:26px;font-weight:900;letter-spacing:-1.2px;text-align:center;line-height:1.1;margin-bottom:6px}
+    .pl-serie{font-size:12px;color:var(--sub);margin-bottom:24px;text-align:center}
+    .pl-illus{width:200px;height:200px;margin-bottom:24px;flex-shrink:0}
+    .pl-timer-wrap{position:relative;width:140px;height:140px;margin-bottom:28px}
+    .pl-timer-svg{width:140px;height:140px;transform:rotate(-90deg)}
+    .pl-timer-bg{fill:none;stroke:var(--card);stroke-width:8}
+    .pl-timer-fg{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+    .pl-timer-fg.rest{stroke:#FFA726}
+    .pl-timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:42px;font-weight:900;letter-spacing:-3px}
+    .pl-rep-badge{font-size:52px;font-weight:900;letter-spacing:-3px;margin-bottom:8px}
+    .pl-rep-label{font-size:12px;color:var(--sub);margin-bottom:28px}
+    .pl-btn-row{display:flex;gap:12px;width:100%;padding:0 0 20px}
+    .pl-btn-main{flex:1;background:#fff;color:#0D0D0D;border:none;border-radius:14px;padding:18px;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+    .pl-btn-main.rest-btn{background:#FFA726;color:#0D0D0D}
+    .pl-btn-pause{width:56px;height:56px;background:#1A1A1A;border:0.5px solid #2A2A2A;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .pl-btn-pause svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none}
+    .pl-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
+    .pl-done-ic{font-size:64px;margin-bottom:24px}
+    .pl-done-t{font-size:36px;font-weight:900;letter-spacing:-2px;text-align:center;margin-bottom:10px}
+    .pl-done-s{font-size:14px;color:var(--sub);text-align:center;line-height:1.6;margin-bottom:40px}
+    .pl-done-btn{width:100%;background:#fff;color:#0D0D0D;border:none;border-radius:30px;padding:18px;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+    /* SPLASH */
+    .sp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+    .sp-logo{font-size:72px;font-weight:900;letter-spacing:-5px;text-transform:uppercase;line-height:.9;text-align:center}
+    .sp-line{width:1.5px;height:32px;background:var(--border);margin:18px auto}
+    .sp-sl{font-size:10px;letter-spacing:4px;color:var(--sub2);text-transform:uppercase;text-align:center;line-height:2}
+    .sp-bar{width:40px;height:2px;background:var(--card);margin-top:72px;border-radius:2px;overflow:hidden}
+    .sp-bf{height:100%;background:#fff;animation:spf 2.2s ease-in forwards}
+    @keyframes spf{0%{width:0}100%{width:100%}}
+    /* BACK BUTTON */
+    .bk-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:none;color:var(--sub);font-size:13px;font-weight:600;padding:4px 0;font-family:inherit}
+    .bk-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.5;fill:none;flex-shrink:0}
+    /* OBJECTIFS — GRILLE STYLE SHAPE YOU */
+    .pgm-hd{padding:24px 16px 0}
+    .pgm-logo{font-size:28px;font-weight:900;letter-spacing:-2px;text-transform:uppercase;line-height:.85;margin-bottom:20px}
+    .pgm-logo span{color:var(--accent)}
+    .pgm-hey{font-size:11px;color:var(--sub);letter-spacing:1.5px;margin-bottom:4px;text-transform:uppercase}
+    .pgm-title{font-size:32px;font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:24px}
+    .obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 110px}
+    .obj-c{border-radius:16px;cursor:pointer;position:relative;overflow:hidden;aspect-ratio:1/1.15;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+    .obj-bg{position:absolute;inset:0;z-index:0}
+    .obj-name{font-size:16px;font-weight:900;letter-spacing:-.3px;text-transform:uppercase;line-height:1.1;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+    .obj-sub{font-size:10px;color:rgba(255,255,255,.6);font-weight:600;text-transform:uppercase;letter-spacing:.5px;position:relative;z-index:1;margin-top:4px}
+    /* NIVEAUX */
+    .niv-hd{padding:20px 20px 0}
+    .niv-title{font-size:28px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin:16px 0 8px}
+    .niv-desc{font-size:13px;color:var(--sub);line-height:1.5;margin-bottom:24px}
+    .niv-list{padding:0 20px 110px;display:flex;flex-direction:column;gap:10px}
+    .niv-c{border-radius:16px;padding:20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border)}
+    .niv-badge{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;display:inline-block}
+    .niv-badge.deb{background:#1E3A2E;color:#4CAF50}
+    .niv-badge.int{background:#3A2E18;color:var(--accent)}
+    .niv-badge.avd{background:#3A1E1E;color:#EF5350}
+    .niv-name{font-size:16px;font-weight:800;letter-spacing:-.4px;margin-bottom:3px}
+    .niv-info{font-size:12px;color:var(--sub)}
+    .niv-arr svg{width:18px;height:18px;stroke:var(--sub2);stroke-width:2;fill:none}
+    /* SEANCES */
+    .sc-hd{padding:20px 20px 0}
+    .sc-title{font-size:26px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin:16px 0 6px}
+    .sc-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+    .sc-mt{font-size:10px;color:var(--sub);border:1px solid var(--border);border-radius:20px;padding:4px 10px}
+    .sc-list{padding:0 20px 110px;display:flex;flex-direction:column;gap:8px}
+    .sc-c{background:var(--card);border-radius:14px;padding:16px 18px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+    .sc-num{font-size:10px;color:var(--sub2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px}
+    .sc-t{font-size:15px;font-weight:700;letter-spacing:-.3px;margin-bottom:3px}
+    .sc-m{font-size:12px;color:var(--sub)}
+    .sc-arr2 svg{width:16px;height:16px;stroke:var(--sub2);stroke-width:2;fill:none}
+    /* SEANCE DETAIL — BOTTOM SHEET STYLE */
+    .sd-hero{position:relative;width:100%;aspect-ratio:16/10;background:var(--card);overflow:hidden;flex-shrink:0}
+    .sd-hero-back{position:absolute;top:16px;left:16px;z-index:2;background:rgba(0,0,0,.4);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+    .sd-hero-back svg{width:18px;height:18px;stroke:#fff;stroke-width:2.5;fill:none}
+    .sd-hero-fav{position:absolute;top:16px;right:16px;z-index:2;background:rgba(0,0,0,.4);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+    .sd-hero-fav svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;transition:all .2s}
+    .sd-hero-fav.on svg{stroke:#FF4444;fill:#FF4444}
+    .sd-hero-img{width:100%;height:100%;object-fit:cover;opacity:.6}
+    .sd-hero-grad{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(transparent,var(--bg))}
+    .sd-sheet{position:relative;margin-top:-24px;border-radius:24px 24px 0 0;background:var(--bg);padding:24px 20px 0;z-index:1}
+    .sd-title{font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:4px;text-transform:uppercase}
+    .sd-views{display:inline-block;font-size:10px;font-weight:700;color:var(--text);background:var(--card);border-radius:6px;padding:3px 8px;margin-bottom:10px}
+    .sd-desc-txt{font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:12px}
+    .sd-desc-more{font-size:12px;color:var(--accent);font-weight:700;cursor:pointer;border:none;background:none;padding:0;font-family:inherit;margin-bottom:16px;display:block}
+    .sd-tabs{display:flex;gap:0;margin-bottom:16px}
+    .sd-tab{flex:1;text-align:center;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:12px 0;cursor:pointer;background:none;border:none;color:var(--sub2);font-family:inherit;border-radius:30px;transition:all .2s}
+    .sd-tab.on{background:#fff;color:#0D0D0D}
+    .sd-info-row{display:flex;gap:10px;margin-bottom:16px}
+    .sd-info-card{flex:1;background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--border)}
+    .sd-info-lbl{font-size:10px;color:var(--sub);margin-bottom:4px}
+    .sd-info-val{font-size:16px;font-weight:800;letter-spacing:-.5px}
+    .sd-info-ic{float:right;margin-top:-2px}
+    .sd-info-ic svg{width:22px;height:22px;stroke:#FFA726;stroke-width:2;fill:none}
+    .sd-sec-lbl{font-size:11px;color:#FFA726;font-weight:600;margin-bottom:10px;padding:0}
+    .sd-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .sd-mt{font-size:10px;color:var(--sub);border:1px solid var(--border);border-radius:20px;padding:4px 10px}
+    .sd-exlbl{font-size:10px;letter-spacing:3px;color:var(--sub2);text-transform:uppercase;padding:0 20px 12px}
+    .sd-exlist{padding:0 20px 20px;display:flex;flex-direction:column;gap:8px}
+    .ex-c{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+    .ex-top{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer}
+    .ex-num{font-size:11px;font-weight:700;color:var(--sub2);min-width:20px}
+    .ex-ic{width:38px;height:38px;background:var(--card2);border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .ex-ic svg{width:16px;height:16px;stroke:var(--sub);stroke-width:1.5;fill:none}
+    .ex-info{flex:1}
+    .ex-name{font-size:14px;font-weight:700;letter-spacing:-.3px;margin-bottom:2px}
+    .ex-dose{font-size:12px;color:var(--sub)}
+    .ex-chev{transition:transform .2s}
+    .ex-chev.op{transform:rotate(180deg)}
+    .ex-chev svg{width:14px;height:14px;stroke:var(--sub2);stroke-width:2.5;fill:none}
+    .ex-detail{padding:14px 16px;border-top:1px solid var(--border)}
+    .ex-desc{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:12px}
+    .ex-video{position:relative;width:100%;padding-top:56.25%;border-radius:10px;overflow:hidden;margin-bottom:14px;background:#000}
+    .ex-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+    .ex-video-ph{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);cursor:pointer}
+    .ex-video-ph svg{width:48px;height:48px;stroke:var(--sub);stroke-width:1.5;fill:none;margin-bottom:8px}
+    .ex-video-ph span{font-size:11px;color:var(--sub2);letter-spacing:1px;text-transform:uppercase}
+    .ex-video-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#FF4444;margin-bottom:10px}
+    .ex-video-tag svg{width:12px;height:12px;fill:#FF4444;stroke:none}
+    .pl-video-wrap{width:100%;max-width:360px;margin-bottom:16px;border-radius:12px;overflow:hidden;position:relative;padding-top:56.25%;background:#000;flex-shrink:0}
+    .pl-video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+    .ex-tips{display:flex;flex-direction:column;gap:6px}
+    .ex-tip{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--sub);line-height:1.5}
+    .ex-tip-dot{width:4px;height:4px;background:#383838;border-radius:50%;margin-top:7px;flex-shrink:0}
+    .sd-cta{margin:0 20px 110px}
+    .sd-cta-btn{width:100%;background:#fff;color:#0D0D0D;border:none;border-radius:30px;padding:18px;font-size:14px;font-weight:800;letter-spacing:1px;cursor:pointer;font-family:inherit}
+    /* CONSEILS */
+    .cs-hd{padding:28px 20px 0}
+    .cs-title{font-size:28px;font-weight:900;letter-spacing:-1.5px}
+    .cs-filt{display:flex;gap:8px;padding:16px 20px 0;overflow-x:auto}
+    .cs-filt::-webkit-scrollbar{display:none}
+    .cs-f{white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--border);border-radius:20px;padding:8px 14px;cursor:pointer;background:none;color:var(--sub);font-family:inherit}
+    .cs-f.on{background:#fff;color:#000;border-color:#fff}
+    .cs-list{padding:14px 20px 110px;display:flex;flex-direction:column;gap:8px}
+    .cs-c{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);display:flex;gap:12px;align-items:center;cursor:pointer}
+    .cs-th{width:50px;height:50px;border-radius:12px;background:var(--card2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .cs-th svg{width:20px;height:20px;stroke:#555;stroke-width:1.5;fill:none}
+    .cs-tag{font-size:10px;color:#444;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;font-weight:600}
+    .cs-n{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1.3;margin-bottom:2px}
+    .cs-rd{font-size:11px;color:var(--sub2)}
+    /* PROFIL */
+    .pf-hd{padding:28px 20px 0}
+    .pf-av{width:64px;height:64px;background:#111;border-radius:50%;border:0.5px solid #222;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:12px}
+    .pf-nm{font-size:26px;font-weight:900;letter-spacing:-1.5px}
+    .pf-si{font-size:11px;color:var(--sub2);margin-top:3px}
+    .pf-tabs{display:flex;gap:0;margin:20px 20px 0;background:var(--card);border-radius:30px;padding:3px;border:1px solid var(--border)}
+    .pf-tab{flex:1;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 0;border-radius:28px;cursor:pointer;background:none;border:none;color:var(--sub2);font-family:inherit;transition:all .2s}
+    .pf-tab.on{background:#fff;color:#0D0D0D}
+    .pf-sts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 20px 0}
+    .pf-st{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border)}
+    .pf-sv{font-size:32px;font-weight:900;letter-spacing:-2px;line-height:1}
+    .pf-sl{font-size:10px;color:var(--sub2);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+    .pf-streak{margin:16px 20px 0;background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--border)}
+    .pf-streak-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .pf-streak-num{font-size:36px;font-weight:900;letter-spacing:-2px;line-height:1}
+    .pf-streak-lbl{font-size:10px;color:var(--sub2);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+    .pf-streak-fire{font-size:28px}
+    .pf-streak-days{display:flex;gap:6px;justify-content:space-between}
+    .pf-streak-day{display:flex;flex-direction:column;align-items:center;gap:4px}
+    .pf-streak-dot{width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px}
+    .pf-streak-dot.done{background:#fff;border-color:#fff;color:#0D0D0D}
+    .pf-streak-dlbl{font-size:9px;color:var(--sub2);text-transform:uppercase}
+    .pf-sec{padding:20px 20px 0}
+    .pf-sec-t{font-size:10px;letter-spacing:3px;color:var(--sub2);text-transform:uppercase;margin-bottom:14px}
+    .pf-hist{display:flex;flex-direction:column;gap:8px;padding-bottom:110px}
+    .pf-hi{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px}
+    .pf-hi-ic{width:40px;height:40px;background:var(--card2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+    .pf-hi-info{flex:1}
+    .pf-hi-n{font-size:14px;font-weight:700;letter-spacing:-.3px}
+    .pf-hi-d{font-size:11px;color:var(--sub2);margin-top:2px}
+    .pf-hi-prog{font-size:10px;color:var(--sub);margin-top:2px}
+    .pf-hi-right{text-align:right;flex-shrink:0}
+    .pf-hi-dur{font-size:13px;font-weight:700;color:var(--text)}
+    .pf-hi-cal{font-size:10px;color:#FFA726;margin-top:2px}
+    .pf-empty{text-align:center;padding:40px 20px 110px;color:var(--sub2);font-size:13px;line-height:1.8}
+    .pf-empty-ic{font-size:40px;margin-bottom:12px}
+    /* FAVORIS */
+    .fav-btn{background:none;border:none;cursor:pointer;padding:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .fav-btn svg{width:20px;height:20px;stroke:var(--sub2);stroke-width:2;fill:none;transition:all .2s}
+    .fav-btn.on svg{stroke:#FF4444;fill:#FF4444}
+    .pf-fav-list{display:flex;flex-direction:column;gap:8px;padding:0 20px 110px}
+    .pf-fav-c{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px}
+    .pf-fav-info{flex:1}
+    .pf-fav-n{font-size:14px;font-weight:700;letter-spacing:-.3px}
+    .pf-fav-sub{font-size:11px;color:var(--sub);margin-top:2px}
+    /* MATERIEL & COACH */
+    .sd-coach{display:flex;align-items:center;gap:12px;margin:0 20px 16px;background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--border)}
+    .sd-coach-av{width:40px;height:40px;background:#1A1A1A;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;border:0.5px solid #2A2A2A}
+    .sd-coach-n{font-size:14px;font-weight:700}
+    .sd-coach-t{font-size:10px;color:var(--sub);margin-top:1px}
+    .sd-matos{display:flex;gap:6px;flex-wrap:wrap;margin:0 20px 16px}
+    .sd-mat{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sub);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 12px}
+    .sd-mat svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+    .pf-tgl{background:var(--card);border-radius:14px;padding:16px 18px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;margin:0 20px}
+    .pf-sw{width:44px;height:26px;background:var(--card2);border-radius:13px;position:relative;cursor:pointer;border:none;transition:background .2s;flex-shrink:0}
+    .pf-sw.on{background:#fff}
+    .pf-sw-k{position:absolute;width:20px;height:20px;background:var(--sub2);border-radius:50%;top:3px;left:3px;transition:all .2s;pointer-events:none}
+    .pf-sw.on .pf-sw-k{left:21px;background:#fff}
+    .pf-out{margin:20px 20px 110px;width:calc(100% - 40px);padding:14px;border:1px solid var(--border);border-radius:30px;background:none;color:var(--sub);font-size:12px;cursor:pointer;letter-spacing:1px;font-family:inherit;text-align:center}
+  </style>
+</head>
+<body>
+<div id="player" style="display:none"></div>
+<div id="app">
+
+  <div class="ct" id="ct"></div>
+  <nav class="bn" id="bn" style="display:none">
+    <button class="bnt on" id="bt-p" onclick="goTab('p')">
+      <svg viewBox="0 0 22 22"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="12" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="12" width="8" height="8" rx="1.5"/><rect x="12" y="12" width="8" height="8" rx="1.5"/></svg>
+      <span class="bnt-l">Programmes</span>
+    </button>
+    <button class="bnt" id="bt-c" onclick="goTab('c')">
+      <svg viewBox="0 0 22 22"><rect x="4" y="2" width="14" height="18" rx="2"/><line x1="7" y1="7" x2="15" y2="7"/><line x1="7" y1="11" x2="15" y2="11"/><line x1="7" y1="15" x2="12" y2="15"/></svg>
+      <span class="bnt-l">Conseils</span>
+    </button>
+    <button class="bnt" id="bt-pf" onclick="goTab('pf')">
+      <svg viewBox="0 0 22 22"><circle cx="11" cy="7" r="4"/><path d="M3 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      <span class="bnt-l">Profil</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+const S={screen:'splash',tab:'p',obj:null,niv:null,seance:null,openEx:{},rappels:true,fil:'TOUT',conseil:null,pfTab:'stats'};
+
+/* === FAVORIS & HISTORIQUE (localStorage) === */
+function getFavs(){try{return JSON.parse(localStorage.getItem('df_favs'))||[];}catch(e){return[];}}
+function saveFavs(f){localStorage.setItem('df_favs',JSON.stringify(f));}
+function toggleFav(type,id,name,sub){
+  let favs=getFavs();const idx=favs.findIndex(f=>f.id===id&&f.type===type);
+  if(idx>-1)favs.splice(idx,1);else favs.push({type,id,name,sub,date:Date.now()});
+  saveFavs(favs);
+}
+function isFav(type,id){return getFavs().some(f=>f.id===id&&f.type===type);}
+
+function getHist(){try{return JSON.parse(localStorage.getItem('df_hist'))||[];}catch(e){return[];}}
+function saveHist(h){localStorage.setItem('df_hist',JSON.stringify(h));}
+function addHist(entry){const h=getHist();h.unshift(entry);if(h.length>50)h.length=50;saveHist(h);}
+
+function getStreak(){
+  const h=getHist();if(!h.length)return 0;
+  let streak=0;const today=new Date();today.setHours(0,0,0,0);
+  for(let i=0;i<30;i++){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const ds=d.toDateString();
+    if(h.some(x=>new Date(x.date).toDateString()===ds))streak++;
+    else if(i>0)break;
+  }
+  return streak;
+}
+function getWeekDays(){
+  const days=['D','L','M','M','J','V','S'];
+  const h=getHist();const result=[];const today=new Date();
+  for(let i=6;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const ds=d.toDateString();
+    result.push({label:days[d.getDay()],done:h.some(x=>new Date(x.date).toDateString()===ds)});
+  }
+  return result;
+}
+function getTotalStats(){
+  const h=getHist();
+  const total=h.length;
+  const mins=h.reduce((s,x)=>s+(x.dur||0),0);
+  const cals=h.reduce((s,x)=>s+(x.cal||0),0);
+  return{total,mins,cals};
+}
+
+const OBJECTIFS=[
+  {id:'poids',name:'Perte de poids',sub:'Cardio, HIIT & brûle-graisses',ic:'flame',
+   niveaux:[
+    {id:'deb',label:'Débutante',cls:'deb',info:'2–3 séances / semaine · 20–30 min',seances:[
+      {n:'Cardio Doux Débutant',d:'25 min',s:'3 rounds',coach:'Gabrielle',mat:['Aucun'],cal:180},{n:'HIIT Intro',d:'20 min',s:'4×30s',coach:'Gabrielle',mat:['Aucun'],cal:160},{n:'Marche Active',d:'30 min',s:'Continu',coach:'Gabrielle',mat:['Aucun'],cal:140},{n:'Circuit Brûlant',d:'25 min',s:'3 circuits',coach:'Gabrielle',mat:['Aucun'],cal:200}]},
+    {id:'int',label:'Intermédiaire',cls:'int',info:'3–4 séances / semaine · 30–45 min',seances:[
+      {n:'HIIT Brûle-Graisses',d:'35 min',s:'5 rounds',coach:'Gabrielle',mat:['Aucun'],cal:320},{n:'Tabata Cardio',d:'30 min',s:'8×20s',coach:'Gabrielle',mat:['Chronomètre'],cal:280},{n:'Circuit Intensif',d:'40 min',s:'4 circuits',coach:'Gabrielle',mat:['Tapis'],cal:350},{n:'Fractionné Avancé',d:'45 min',s:'10 rounds',coach:'Gabrielle',mat:['Aucun'],cal:400}]},
+    {id:'avd',label:'Avancée',cls:'avd',info:'4–5 séances / semaine · 45–60 min',seances:[
+      {n:'HIIT Extrême',d:'45 min',s:'6 rounds',coach:'Gabrielle',mat:['Aucun'],cal:450},{n:'Sprint Interval',d:'50 min',s:'12 sprints',coach:'Gabrielle',mat:['Aucun'],cal:480},{n:'Cardio Force',d:'55 min',s:'Mixte',coach:'Gabrielle',mat:['Haltères'],cal:500},{n:'Endurance Maximale',d:'60 min',s:'Zone 4',coach:'Gabrielle',mat:['Aucun'],cal:520}]}]},
+  {id:'masse',name:'Prise de masse',sub:'Musculation & renforcement',ic:'muscle',
+   niveaux:[
+    {id:'deb',label:'Débutante',cls:'deb',info:'3 séances / semaine · 40–50 min',seances:[
+      {n:'Full Body Débutant',d:'45 min',s:'3×10',coach:'Coach Tibo',mat:['Aucun'],cal:280},{n:'Haut du Corps Intro',d:'40 min',s:'3×12',coach:'Coach Tibo',mat:['Haltères légères'],cal:250},{n:'Bas du Corps Intro',d:'45 min',s:'3×12',coach:'Coach Tibo',mat:['Aucun'],cal:270},{n:'Corps Entier',d:'50 min',s:'3 circuits',coach:'Coach Tibo',mat:['Tapis','Élastique'],cal:300}]},
+    {id:'int',label:'Intermédiaire',cls:'int',info:'4 séances / semaine · 50–60 min',seances:[
+      {n:'Push Day',d:'55 min',s:'4×10',coach:'Coach Tibo',mat:['Barre','Haltères','Banc'],cal:380},{n:'Pull Day',d:'55 min',s:'4×10',coach:'Coach Tibo',mat:['Barre de traction','Haltères'],cal:370},{n:'Leg Day',d:'60 min',s:'5×8',coach:'Coach Tibo',mat:['Barre','Rack'],cal:420},{n:'Full Body Force',d:'60 min',s:'4×10',coach:'Coach Tibo',mat:['Barre','Haltères'],cal:400}]},
+    {id:'avd',label:'Avancée',cls:'avd',info:'5 séances / semaine · 60–75 min',seances:[
+      {n:'Powerlifting Haut',d:'70 min',s:'5×5',coach:'Coach Tibo',mat:['Barre','Banc','Rack'],cal:480},{n:'Powerlifting Bas',d:'75 min',s:'5×5',coach:'Coach Tibo',mat:['Barre','Rack'],cal:520},{n:'Hypertrophie Pure',d:'65 min',s:'4×12',coach:'Coach Tibo',mat:['Machines','Haltères'],cal:450},{n:'Force Maximale',d:'70 min',s:'5×3',coach:'Coach Tibo',mat:['Barre','Rack','Banc'],cal:500}]}]},
+  {id:'toni',name:'Tonification',sub:'Galbe & définition musculaire',ic:'body',
+   niveaux:[
+    {id:'deb',label:'Débutante',cls:'deb',info:'3 séances / semaine · 30–40 min',seances:[
+      {n:'Fessiers & Jambes',d:'35 min',s:'3×15',coach:'Gabrielle',mat:['Élastique'],cal:220},{n:'Ventre Plat',d:'30 min',s:'3×20',coach:'Gabrielle',mat:['Tapis'],cal:190},{n:'Bras & Épaules',d:'35 min',s:'3×15',coach:'Gabrielle',mat:['Haltères légères'],cal:200},{n:'Corps Galbe',d:'40 min',s:'3 circuits',coach:'Gabrielle',mat:['Tapis','Élastique'],cal:250}]},
+    {id:'int',label:'Intermédiaire',cls:'int',info:'4 séances / semaine · 40–50 min',seances:[
+      {n:'Hip Thrust Focus',d:'45 min',s:'4×15',coach:'Gabrielle',mat:['Banc','Barre'],cal:300},{n:'Core & Abdos',d:'40 min',s:'4×20',coach:'Gabrielle',mat:['Tapis'],cal:260},{n:'Fessiers Avancé',d:'50 min',s:'4×15',coach:'Gabrielle',mat:['Élastique','Haltères'],cal:320},{n:'Tonique Total',d:'50 min',s:'4 circuits',coach:'Gabrielle',mat:['Tapis','Élastique'],cal:330}]},
+    {id:'avd',label:'Avancée',cls:'avd',info:'5 séances / semaine · 50–60 min',seances:[
+      {n:'Sculptage Intensif',d:'55 min',s:'5×12',coach:'Gabrielle',mat:['Haltères','Machines'],cal:380},{n:'Definition Max',d:'50 min',s:'5×15',coach:'Gabrielle',mat:['Élastique','Haltères'],cal:350},{n:'Fessiers Elite',d:'60 min',s:'5×15',coach:'Gabrielle',mat:['Barre','Banc','Élastique'],cal:400},{n:'Full Tonique',d:'55 min',s:'5 circuits',coach:'Gabrielle',mat:['Tapis','Haltères'],cal:370}]}]},
+  {id:'maison',name:'Séances Maison',sub:'Zéro équipement · Partout',ic:'home',
+   niveaux:[
+    {id:'deb',label:'Débutante',cls:'deb',info:'2–3 séances / semaine · 20–25 min',seances:[
+      {n:'Poids de Corps Intro',d:'20 min',s:'3×10',coach:'Gabrielle',mat:['Aucun'],cal:130},{n:'HIIT Maison Soft',d:'22 min',s:'3 rounds',coach:'Gabrielle',mat:['Aucun'],cal:150},{n:'Morning Routine',d:'20 min',s:'5 exos',coach:'Gabrielle',mat:['Tapis'],cal:120},{n:'Core Débutant',d:'25 min',s:'3×30s',coach:'Gabrielle',mat:['Tapis'],cal:140}]},
+    {id:'int',label:'Intermédiaire',cls:'int',info:'3–4 séances / semaine · 25–40 min',seances:[
+      {n:'Circuit Maison',d:'30 min',s:'4 circuits',coach:'Gabrielle',mat:['Chaise'],cal:220},{n:'HIIT Total Body',d:'30 min',s:'5 rounds',coach:'Gabrielle',mat:['Aucun'],cal:260},{n:'Gainage Avancé',d:'35 min',s:'4×45s',coach:'Gabrielle',mat:['Tapis'],cal:200},{n:'Poids de Corps Fort',d:'40 min',s:'4×15',coach:'Gabrielle',mat:['Chaise'],cal:280}]},
+    {id:'avd',label:'Avancée',cls:'avd',info:'4–5 séances / semaine · 40–50 min',seances:[
+      {n:'Athlete Maison',d:'45 min',s:'6 rounds',coach:'Gabrielle',mat:['Aucun'],cal:380},{n:'HIIT Extrême',d:'40 min',s:'8 rounds',coach:'Gabrielle',mat:['Aucun'],cal:400},{n:'Full Body Elite',d:'50 min',s:'5 circuits',coach:'Gabrielle',mat:['Chaise','Sac à dos'],cal:420},{n:'Endurance Totale',d:'50 min',s:'Continu',coach:'Gabrielle',mat:['Aucun'],cal:350}]}]},
+  {id:'express',name:'Express',sub:'Moins de 25 minutes chrono',ic:'bolt',
+   niveaux:[
+    {id:'deb',label:'Débutante',cls:'deb',info:'Quand tu as 15 min · Tous les jours',seances:[
+      {n:'Express Matin',d:'15 min',s:'3 rounds',coach:'Gabrielle',mat:['Aucun'],cal:100},{n:'Stretch & Bouge',d:'12 min',s:'Continu',coach:'Gabrielle',mat:['Tapis'],cal:60},{n:'Réveil Musculaire',d:'15 min',s:'4 exos',coach:'Gabrielle',mat:['Aucun'],cal:90},{n:'Mini Cardio',d:'15 min',s:'AMRAP',coach:'Gabrielle',mat:['Aucun'],cal:110}]},
+    {id:'int',label:'Intermédiaire',cls:'int',info:'20 min intenses · 3–4×/semaine',seances:[
+      {n:'Tabata Express',d:'20 min',s:'8×20s',coach:'Gabrielle',mat:['Chronomètre'],cal:180},{n:'HIIT Flash',d:'18 min',s:'5 rounds',coach:'Gabrielle',mat:['Aucun'],cal:170},{n:'Pause Déjeuner',d:'20 min',s:'AMRAP',coach:'Gabrielle',mat:['Aucun'],cal:160},{n:'Force Rapide',d:'22 min',s:'3×12',coach:'Gabrielle',mat:['Haltères'],cal:190}]},
+    {id:'avd',label:'Avancée',cls:'avd',info:'25 min max · Intensité maximale',seances:[
+      {n:'Brutale Express',d:'25 min',s:'6 rounds',coach:'Gabrielle',mat:['Aucun'],cal:250},{n:'Sprint & Force',d:'22 min',s:'Fartlek',coach:'Gabrielle',mat:['Aucun'],cal:230},{n:'Finisher Ultime',d:'25 min',s:'Death by 10',coach:'Gabrielle',mat:['Aucun'],cal:260},{n:'Density Training',d:'25 min',s:'EMOM',coach:'Gabrielle',mat:['Haltères'],cal:240}]}]},
+];
+
+const EX_BANK={
+  poids_deb:[
+    {n:'Marche Rapide sur Place',dose:'3 séries × 45 secondes',desc:'Cardio léger pour activer le métabolisme sans impact articulaire.',tips:['Monte les genoux à hauteur de hanches','Bras actifs pour brûler plus','Maintiens un rythme régulier'],ic:'run',yt:'eInHxS4oa2s'},
+    {n:'Squats Lents',dose:'3 séries × 12 reps',desc:'Descente lente de 4 secondes pour brûler plus et tonifier.',tips:['Descends en comptant jusqu\'à 4','Remonte normalement','Garde le dos droit'],ic:'squat',yt:'eInHxS4oa2s'},
+    {n:'Pompes Genoux',dose:'3 séries × 10 reps',desc:'Version adaptée des pompes pour débuter en douceur.',tips:['Genoux au sol, corps aligné','Descends la poitrine vers le sol','Coudes à 45° du corps'],ic:'push',yt:'Kj89jMGRwWQ'},
+    {n:'Gainage Débutant',dose:'3 séries × 30 secondes',desc:'Position de planche tenue pour le tronc et le dos.',tips:['Avant-bras au sol','Abdos contractés','Respire normalement'],ic:'plank',yt:'2X8Dcm3xZro'},
+  ],
+  poids_int:[
+    {n:'Burpees',dose:'5 séries × 12 reps',desc:'Exercice total corps à fort impact cardio. Brûle un maximum de calories.',tips:['Enchaîne sans pause entre les reps','Explose vers le haut au saut','Garde le dos plat en descente'],ic:'jump'},
+    {n:'Mountain Climbers',dose:'5 séries × 30 secondes',desc:'Gainage dynamique et cardio combinés.',tips:['Hanches basses, corps rigide','Genoux vers la poitrine rapidement','Respire régulièrement'],ic:'run'},
+    {n:'Jump Squats',dose:'5 séries × 15 reps',desc:'Squat explosif pour la puissance et la dépense calorique maximale.',tips:['Descends cuisses parallèles','Explose vers le haut','Atterris en douceur, genoux fléchis'],ic:'squat'},
+    {n:'Pompes Rapides',dose:'5 séries × 15 reps',desc:'Renforcement pectoraux en rythme soutenu.',tips:['Corps aligné de la tête aux pieds','Coudes à 45°','Descends au ras du sol'],ic:'push'},
+    {n:'High Knees',dose:'5 séries × 30 secondes',desc:'Course sur place genoux hauts. Cardio intense en espace restreint.',tips:['Genoux à hauteur de hanches','Bras en opposition','Reste sur l\'avant-pied'],ic:'run'},
+  ],
+  poids_avd:[
+    {n:'Burpees avec Saut',dose:'6 séries × 15 reps',desc:'Version maximale du burpee avec saut en hauteur.',tips:['Explose au maximum sur le saut','Enchaîne sans repos','Garde l\'alignement en descente'],ic:'jump'},
+    {n:'Sprint sur Place',dose:'6 séries × 45 secondes',desc:'Sprint maximal pour une dépense calorique extrême.',tips:['Vitesse maximale','Bras très actifs','Respire par le nez et la bouche'],ic:'run'},
+    {n:'Squat Jump Lourd',dose:'5 séries × 15 reps',desc:'Squat sauté avec descente lente pour maximiser l\'effort.',tips:['Descends en 3 secondes','Explose vers le haut','Maximum de hauteur'],ic:'squat'},
+    {n:'Push Up Clap',dose:'4 séries × 12 reps',desc:'Pompes pliométriques avec clap. Explosion et puissance.',tips:['Corps rigide en permanence','Explose fort vers le haut','Atterris avec les coudes fléchis'],ic:'push'},
+  ],
+  masse_deb:[
+    {n:'Squat Poids de Corps',dose:'3 séries × 15 reps',desc:'Apprentissage du mouvement fondamental du squat.',tips:['Pieds largeur épaules','Descends cuisses parallèles','Garde le dos droit'],ic:'squat',yt:'eInHxS4oa2s'},
+    {n:'Pompes Standard',dose:'3 séries × 10 reps',desc:'Base du travail de poussée pour les pectoraux et triceps.',tips:['Corps parfaitement aligné','Coudes à 45°','Descends la poitrine au sol'],ic:'push',yt:'Kj89jMGRwWQ'},
+    {n:'Fentes Avant',dose:'3 séries × 10/jambe',desc:'Exercice unilatéral pour des jambes équilibrées.',tips:['Grand pas en avant','Genou arrière proche du sol','Reste bien droit'],ic:'lunge',yt:'7x8joREuKlE'},
+    {n:'Gainage',dose:'3 séries × 40 secondes',desc:'Renforcement du tronc. La base de tout.',tips:['Avant-bras au sol','Corps ligne droite','Contracte les abdos'],ic:'plank',yt:'2X8Dcm3xZro'},
+  ],
+  masse_int:[
+    {n:'Squat Classique',dose:'4 séries × 10 reps',desc:'Exercice roi du bas du corps.',tips:['Pieds largeur épaules, légèrement ouverts','Descends comme assis sur une chaise','Genoux dans l\'axe des orteils'],ic:'squat'},
+    {n:'Développé Couché',dose:'4 séries × 10 reps',desc:'Référence pour les pectoraux, triceps et deltoïdes.',tips:['Dos légèrement arqué, pieds au sol','Barre descend vers le bas des pecs','Expire fort à la poussée'],ic:'bench'},
+    {n:'Tractions',dose:'4 séries × 8 reps',desc:'Dos et biceps. Le meilleur exercice de traction.',tips:['Prise plus large que les épaules','Initie avec les omoplates','Menton au-dessus de la barre'],ic:'pull'},
+    {n:'Soulevé de Terre',dose:'4 séries × 8 reps',desc:'70% des muscles du corps en un mouvement.',tips:['Barre au contact des tibias','Dos plat','Pousse le sol pour initier'],ic:'dead'},
+    {n:'Développé Militaire',dose:'4 séries × 10 reps',desc:'Épaules, triceps et trapèzes.',tips:['Barre au niveau des clavicules','Pousse en ligne droite','Contracte les fessiers'],ic:'press'},
+  ],
+  toni_int:[
+    {n:'Hip Thrust',dose:'4 séries × 15 reps',desc:'L\'exercice roi pour les fessiers.',tips:['Dos sur banc, pieds à plat','Monte les hanches à l\'horizontal','Contracte les fessiers 1 seconde en haut'],ic:'hip'},
+    {n:'Fentes Bulgares',dose:'3 séries × 10/jambe',desc:'Fente avec pied arrière surélevé.',tips:['Pied arrière sur un banc','Descends genou proche du sol','Tronc bien droit'],ic:'lunge'},
+    {n:'Squat Sumo',dose:'4 séries × 12 reps',desc:'Grand écart pour cibler adducteurs et fessiers.',tips:['Pieds très écartés, orteils à 45°','Descends verticalement','Contracte les fessiers en remontant'],ic:'squat'},
+    {n:'Crunchs Bicycle',dose:'3 séries × 20 reps',desc:'Abdominaux droit et obliques en alternance.',tips:['Coude vers le genou opposé','Jambe opposée tendue à 45°','Rotation vient du buste'],ic:'abs'},
+    {n:'Mollets Debout',dose:'4 séries × 20 reps',desc:'Renforcement des mollets. Simple et ciblé.',tips:['Monte très haut sur la pointe','Descends jusqu\'à l\'étirement maximal','Mouvement lent et contrôlé'],ic:'calf'},
+  ],
+  maison_int:[
+    {n:'Pompes Standard',dose:'4 séries × 15 reps',desc:'Pectoraux, triceps et épaules sans matériel.',tips:['Corps parfaitement aligné','Coudes à 45° du corps','Descends la poitrine à 2cm du sol'],ic:'push'},
+    {n:'Squats Poids de Corps',dose:'4 séries × 20 reps',desc:'Jambes et fessiers sans équipement.',tips:['Pieds largeur des épaules','Descends cuisses parallèles','Pousse dans le sol pour remonter'],ic:'squat'},
+    {n:'Dips sur Chaise',dose:'3 séries × 12 reps',desc:'Triceps et avant des épaules avec une chaise.',tips:['Chaise stable, mains à côté des hanches','Descends lentement en 3 secondes','Remonte en poussant'],ic:'dips'},
+    {n:'Planche Abdominale',dose:'4 séries × 1 minute',desc:'Gainage total du corps. Fondamental.',tips:['Avant-bras au sol, corps ligne droite','Contracte abdos et fessiers','Respire normalement'],ic:'plank'},
+    {n:'Jumping Jacks',dose:'3 séries × 45 secondes',desc:'Cardio simple pour activer l\'ensemble du corps.',tips:['Reste souple sur les impacts','Coordonne bras et jambes','Adapte le rythme'],ic:'jump'},
+  ],
+  express_int:[
+    {n:'Burpees',dose:'5 séries × 10 reps',desc:'Exercice total corps. Le plus efficace en minimum de temps.',tips:['Enchaîne sans pause','Rythme soutenu mais contrôlé','Modifie si besoin'],ic:'jump'},
+    {n:'Squat Jump',dose:'5 séries × 12 reps',desc:'Puissance et cardio en un seul mouvement.',tips:['Descends profond avant de sauter','Bras vers l\'avant pour l\'élan','Atterris en douceur'],ic:'squat'},
+    {n:'Gainage Dynamique',dose:'4 séries × 30 secondes',desc:'Planche avec touches d\'épaules alternées.',tips:['Hanches stables','Touche l\'épaule opposée','Pieds écartés pour l\'équilibre'],ic:'plank'},
+    {n:'Fentes Sautées',dose:'4 séries × 10/jambe',desc:'Fentes explosives avec changement de jambe en l\'air.',tips:['Tronc droit pendant le saut','Atterris genou fléchi','Bras en opposition'],ic:'lunge'},
+    {n:'Pompes Diamant',dose:'3 séries × 12 reps',desc:'Pompes mains rapprochées pour les triceps.',tips:['Mains forment un triangle','Coudes proches du corps','Corps rigide'],ic:'push'},
+  ],
+};
+
+const CONSEILS=[
+  {id:1,tag:'RÉCUPÉRATION',t:'5 règles essentielles pour récupérer après l\'effort',r:'3 min',ic:'rec',
+   contenu:'La récupération est aussi importante que l\'entraînement lui-même. Sans elle, tu stagues, tu te blesses, et tu perds ta motivation.',
+   tips:['Dors 7 à 9 heures par nuit — c\'est pendant le sommeil que les muscles se reconstruisent','Mange dans les 30 minutes après l\'effort : protéines + glucides','Hydrate-toi bien avant, pendant et après chaque séance','Intègre des séances de stretching léger les jours de repos','Écoute ton corps : une douleur inhabituelle = repos obligatoire']},
+  {id:2,tag:'MENTAL',t:'Comment rester motivé quand tu n\'as pas envie',r:'4 min',ic:'ment',
+   contenu:'La motivation ne dure pas. Ce qui dure, c\'est la discipline. Voilà comment transformer l\'envie en habitude automatique.',
+   tips:['Prépare ta tenue la veille — enlève la friction du matin','Lance-toi pour 5 minutes seulement. Tu finiras presque toujours la séance','Note tes séances dans un carnet — voir sa progression motive plus que tout','Trouve un partenaire d\'entraînement ou rejoins un groupe','Rappelle-toi ton "pourquoi" : pour qui et pour quoi tu fais ça']},
+  {id:3,tag:'TECHNIQUE',t:'Les 3 erreurs à éviter absolument au squat',r:'3 min',ic:'tech',
+   contenu:'Le squat est l\'exercice le plus efficace du bas du corps. Mais mal exécuté, il peut abîmer les genoux et le dos. Voici les erreurs les plus courantes.',
+   tips:['Genoux qui rentrent vers l\'intérieur : renforce tes fessiers et tes adducteurs','Dos arrondi : travaille ta mobilité de cheville et garde les abdos contractés','Talons qui décollent : assieds-toi sur un banc bas pour apprendre la profondeur','Trop rapide en descente : prends 2 à 3 secondes pour descendre','Regarde toujours légèrement vers l\'avant, jamais vers le bas']},
+  {id:4,tag:'SOMMEIL',t:'Pourquoi dormir est ta meilleure séance de sport',r:'5 min',ic:'sleep',
+   contenu:'Tu peux faire tous les entraînements du monde — si tu ne dors pas bien, tu ne progresses pas. Le sommeil est le moment où ton corps construit vraiment le muscle.',
+   tips:['Couche-toi et lève-toi à la même heure chaque jour, même le week-end','Évite les écrans 1h avant de dormir — la lumière bleue bloque la mélatonine','Température idéale de la chambre : 16 à 19°C','Pas d\'entraînement intense dans les 3h avant le coucher','Une sieste de 20 min suffit si tu es en manque — au-delà tu perds en qualité nocturne']},
+  {id:5,tag:'HYDRATATION',t:'Combien d\'eau boire pendant l\'entraînement ?',r:'2 min',ic:'water',
+   contenu:'La déshydratation réduit tes performances de 10 à 30%. Et souvent, tu ne le sens pas — tu crois juste que tu es "moins en forme ce jour-là".',
+   tips:['Bois 500ml d\'eau dans les 2h avant ta séance','Pendant l\'effort : 150 à 250ml toutes les 15 à 20 minutes','Après la séance : bois jusqu\'à ce que ton urine soit claire','Par temps chaud ou pour les séances longues : ajoute une pincée de sel','L\'eau suffit pour les séances de moins d\'1h — les boissons sportives sont inutiles en dessous']},
+  {id:6,tag:'TECHNIQUE',t:'Gainage : comment placer son corps pour maximiser',r:'3 min',ic:'tech',
+   contenu:'Le gainage est la fondation de tous les exercices. Un tronc fort protège ton dos et améliore ta performance sur chaque mouvement.',
+   tips:['Avant-bras à 90° sous les épaules — pas devant, pas derrière','Corps parfaitement aligné de la tête aux talons, regardé de côté','Contracte les abdos comme si tu allais recevoir un coup de poing','Contracte aussi les fessiers — ça stabilise tout le bas du corps','Respire normalement : inspire 4s, expire 4s. Ne retiens pas']},
+  {id:7,tag:'MENTAL',t:'La règle des 2 minutes pour ne jamais rater une séance',r:'2 min',ic:'ment',
+   contenu:'James Clear dans Atomic Habits a une règle simple : si ça prend moins de 2 minutes, fais-le maintenant. Appliqué au sport, ça change tout.',
+   tips:['Engage-toi seulement sur les 2 premières minutes de ta séance','Mets tes chaussures de sport — c\'est tout. Le reste vient automatiquement','Ne pense pas à la séance entière. Pense au premier exercice seulement','Réduis ta séance à 10 min si tu n\'as vraiment pas le temps — 10 min > 0 min','L\'identité prime sur la motivation : dis-toi "je suis quelqu\'un qui s\'entraîne"']},
+  {id:8,tag:'RÉCUPÉRATION',t:'Les étirements incontournables après chaque séance',r:'4 min',ic:'rec',
+   contenu:'Les étirements post-séance réduisent les courbatures, améliorent ta souplesse et accélèrent la récupération. 5 minutes suffisent.',
+   tips:['Étirement des ischio-jambiers : jambe tendue, penche le buste vers l\'avant — 30s par jambe','Hip flexor : genou au sol, pousse les hanches en avant — 30s par côté','Étirement des pectoraux : bras en croix contre un mur — 30s par côté','Chat-vache pour le dos : 10 répétitions lentes en respirant profondément','Enfant (yoga) : fesses sur les talons, bras tendus devant — 1 minute de repos total']},
+];
+
+/* Données démo injectées au 1er lancement */
+(function seedDemo(){
+  if(localStorage.getItem('df_seeded'))return;
+  const now=Date.now();const DAY=86400000;
+  const demo=[
+    {name:'HIIT Brûle-Graisses',prog:'Perte de poids',dur:35,cal:320,date:now},
+    {name:'Hip Thrust Focus',prog:'Tonification',dur:45,cal:300,date:now-DAY},
+    {name:'Squats & Fentes',prog:'Prise de masse',dur:35,cal:270,date:now-2*DAY},
+    {name:'Express Matin',prog:'Express',dur:15,cal:100,date:now-3*DAY},
+    {name:'Cardio Endurance',prog:'Perte de poids',dur:40,cal:350,date:now-4*DAY},
+    {name:'Full Body Débutant',prog:'Prise de masse',dur:45,cal:280,date:now-5*DAY},
+    {name:'Morning Routine',prog:'Séances Maison',dur:20,cal:120,date:now-6*DAY},
+  ];
+  saveHist(demo);
+  saveFavs([
+    {type:'seance',id:'masse_deb_0',name:'Full Body Débutant',sub:'Prise de masse · Débutante',date:now},
+    {type:'seance',id:'poids_int_0',name:'HIIT Brûle-Graisses',sub:'Perte de poids · Intermédiaire',date:now},
+  ]);
+  localStorage.setItem('df_seeded','1');
+})();
+
+function getExos(objId,nivId){
+  return EX_BANK[objId+'_'+nivId]||EX_BANK['poids_int'];
+}
+
+function objIco(ic){
+  const m={
+    flame:'<path d="M12 2s-4 4-4 8a4 4 0 008 0c0-2-1-3-1-3s-1 2-3 2c-1 0-2-1-2-2 0-3 2-5 2-5z"/>',
+    muscle:'<path d="M6 8a3 3 0 016 0v6a3 3 0 01-6 0V8z"/><path d="M3 10h3M15 10h3"/><circle cx="2" cy="10" r="1.5"/><circle cx="20" cy="10" r="1.5"/>',
+    body:'<circle cx="11" cy="3.5" r="2"/><path d="M7 8h8l-1 6H8z"/><line x1="8" y1="14" x2="6" y2="20"/><line x1="14" y1="14" x2="16" y2="20"/>',
+    home:'<path d="M2 11l9-8 9 8v8a1 1 0 01-1 1H3a1 1 0 01-1-1z"/><rect x="8.5" y="13" width="5" height="7" rx="1"/>',
+    bolt:'<polygon points="13,2 5,13 11,13 9,22 19,11 13,11"/>',
+  };
+  return m[ic]||m.bolt;
+}
+
+function exIco(ic){
+  const m={
+    jump:'<path d="M11 2v6l3 3-3 3v4"/>',run:'<circle cx="11" cy="4" r="2"/><path d="M8 20l2-6 2 3 3-5 2 4"/>',
+    squat:'<circle cx="11" cy="3.5" r="1.5"/><path d="M8 7h6l-1 5-2 2-2-2z"/>',
+    push:'<line x1="2" y1="14" x2="20" y2="14"/><path d="M4 14V8l7-4 7 4v6"/>',
+    plank:'<line x1="2" y1="12" x2="20" y2="12"/><circle cx="7" cy="9" r="2"/>',
+    abs:'<path d="M11 2v18M7 5l4 2 4-2M7 9l4 2 4-2"/>',
+    lunge:'<circle cx="11" cy="3.5" r="1.5"/><path d="M11 5v5l4 6M11 10l-4 6"/>',
+    hip:'<circle cx="11" cy="3" r="1.5"/><path d="M8 8h6v4l-3 4-3-4z"/>',
+    pull:'<path d="M7 20v-8a4 4 0 018 0v8"/><line x1="4" y1="8" x2="18" y2="8"/>',
+    bench:'<line x1="2" y1="6" x2="20" y2="6"/><rect x="8" y="8" width="6" height="8" rx="1"/>',
+    dead:'<line x1="4" y1="14" x2="18" y2="14"/><circle cx="4" cy="14" r="2"/><circle cx="18" cy="14" r="2"/><line x1="11" y1="14" x2="11" y2="6"/>',
+    press:'<circle cx="11" cy="18" r="1.5"/><path d="M11 16.5V9"/><line x1="6" y1="9" x2="16" y2="9"/>',
+    dips:'<line x1="4" y1="4" x2="4" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><path d="M4 9h14v6l-7 4-7-4z"/>',
+    calf:'<circle cx="11" cy="3.5" r="1.5"/><path d="M9 7h4v8l-2 5"/>',
+  };
+  return `<svg viewBox="0 0 22 22" stroke-width="1.5" stroke="currentColor" fill="none">${m[ic]||m.jump}</svg>`;
+}
+
+function csIco(ic){
+  const m={
+    rec:'<path d="M20 11A9 9 0 1111 2"/><polyline points="20,2 20,11 11,11"/>',
+    ment:'<circle cx="11" cy="9" r="4"/><path d="M9 13v7M13 13v7M7 20h8"/>',
+    tech:'<circle cx="11" cy="11" r="3"/><line x1="11" y1="1" x2="11" y2="4"/><line x1="11" y1="18" x2="11" y2="21"/><line x1="1" y1="11" x2="4" y2="11"/><line x1="18" y1="11" x2="21" y2="11"/>',
+    sleep:'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
+    water:'<path d="M11 2L18 12a7 7 0 01-14 0z"/>',
+  };
+  return m[ic]||m.rec;
+}
+
+function $ct(){return document.getElementById('ct');}
+function $bn(){return document.getElementById('bn');}
+
+function render(){
+  if(S.screen==='splash') rSplash();
+  else rApp();
+}
+
+function rSplash(){
+  $bn().style.display='none';
+  $ct().innerHTML=`<div class="sp"><div class="sp-logo">DADIE<br>FIT</div><div class="sp-line"></div><div class="sp-sl">Transforme ton corps<br>Transforme ta vie</div><div class="sp-bar"><div class="sp-bf"></div></div></div>`;
+  setTimeout(()=>{S.screen='app';S.tab='p';render();},2400);
+}
+
+function rApp(){
+  $bn().style.display='flex';
+  ['bt-p','bt-c','bt-pf'].forEach((id,i)=>{
+    document.getElementById(id).className='bnt'+(['p','c','pf'][i]===S.tab?' on':'');
+  });
+  if(S.tab==='p'){
+    if(S.seance!==null) rSeance();
+    else if(S.niv!==null) rSeances();
+    else if(S.obj!==null) rNiveaux();
+    else rObjs();
+  } else if(S.tab==='c'){
+    if(S.conseil!==null) rConseil();
+    else rCs();
+  } else rPf();
+}
+
+function goTab(t){S.tab=t;S.obj=null;S.niv=null;S.seance=null;S.openEx={};S.conseil=null;rApp();}
+
+const OBJ_COLORS={
+  poids:['#E85D3A','#C43E2A'],masse:['#2A7AE8','#1A4FA0'],toni:['#C840C8','#8A2090'],
+  maison:['#38B060','#1E7038'],express:['#E8A83A','#C07020']
+};
+const OBJ_IMGS={
+  poids:'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=400&h=500&fit=crop',
+  masse:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=500&fit=crop',
+  toni:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=500&fit=crop',
+  maison:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=500&fit=crop',
+  express:'https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=400&h=500&fit=crop'
+};
+function rObjs(){
+  $ct().innerHTML=`<div class="pgm-hd"><div class="pgm-logo">DADIE<span>FIT</span></div></div><div class="obj-grid">${OBJECTIFS.map(o=>{
+    const img=OBJ_IMGS[o.id]||'';
+    return `<div class="obj-c" onclick="openObj('${o.id}')">
+      <img src="${img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 15%,rgba(0,0,0,.1) 60%);z-index:0"></div>
+      <div class="obj-name">${o.name}</div><div class="obj-sub">${o.sub}</div>
+    </div>`;
+  }).join('')}</div>`;
+  $ct().scrollTop=0;
+}
+
+function openObj(id){S.obj=id;S.niv=null;S.seance=null;rApp();}
+
+function rNiveaux(){
+  const o=OBJECTIFS.find(x=>x.id===S.obj);
+  $ct().innerHTML=`<div class="niv-hd"><button class="bk-btn" onclick="S.obj=null;rApp()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg>Retour</button><div class="niv-title">${o.name}</div><div class="niv-desc">${o.sub} — Choisis ton niveau</div></div><div class="niv-list">${o.niveaux.map(n=>`<div class="niv-c" onclick="openNiv('${n.id}')"><div><div class="niv-badge ${n.cls}">${n.label}</div><div class="niv-name">${n.label}</div><div class="niv-info">${n.info}</div></div><div class="niv-arr"><svg viewBox="0 0 18 18" stroke-width="2" stroke="currentColor" fill="none"><polyline points="6,3 12,9 6,15"/></svg></div></div>`).join('')}</div>`;
+  $ct().scrollTop=0;
+}
+
+function openNiv(id){S.niv=id;S.seance=null;rApp();}
+
+function rSeances(){
+  const o=OBJECTIFS.find(x=>x.id===S.obj);
+  const n=o.niveaux.find(x=>x.id===S.niv);
+  $ct().innerHTML=`<div class="sc-hd"><button class="bk-btn" onclick="S.niv=null;rApp()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg>Retour</button><div class="sc-title">${o.name}</div><div class="sc-meta-row"><span class="niv-badge ${n.cls}" style="font-size:10px;padding:4px 12px">${n.label}</span><span class="sc-mt">${n.info}</span></div></div><div class="sc-list">${n.seances.map((s,i)=>`<div class="sc-c" onclick="openSeance(${i})"><div><div class="sc-num">Séance ${String(i+1).padStart(2,'0')}</div><div class="sc-t">${s.n}</div><div class="sc-m">${s.d} · ${s.s}</div></div><div class="sc-arr2"><svg viewBox="0 0 16 16" stroke-width="2" stroke="currentColor" fill="none"><polyline points="6,3 11,8 6,13"/></svg></div></div>`).join('')}</div>`;
+  $ct().scrollTop=0;
+}
+
+function openSeance(idx){S.seance=idx;S.openEx={};rApp();}
+
+function toggleEx(i){
+  S.openEx[i]=!S.openEx[i];
+  const d=document.getElementById('exd-'+i);
+  const c=document.getElementById('exc-'+i);
+  if(d)d.style.display=S.openEx[i]?'block':'none';
+  if(c)c.className='ex-chev'+(S.openEx[i]?' op':'');
+}
+
+function exVideoHTML(ex,i){
+  if(ex.yt){
+    return `<div class="ex-video-tag"><svg viewBox="0 0 12 12"><path d="M5 3v6l4.5-3z"/></svg>VIDÉO DÉMO</div>
+      <div class="ex-video" id="exv-${i}">
+        <div class="ex-video-ph" onclick="loadVideo(${i},'${ex.yt}')">
+          <img src="https://img.youtube.com/vi/${ex.yt}/mqdefault.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:.5" alt="">
+          <svg viewBox="0 0 48 48" style="position:relative;z-index:1"><circle cx="24" cy="24" r="22" stroke-width="2"/><polygon points="19,15 19,33 35,24" fill="#fff" stroke="none"/></svg>
+          <span style="position:relative;z-index:1">Appuie pour lancer</span>
+        </div>
+      </div>`;
+  }
+  return `<div class="ex-video"><div class="ex-video-ph" style="cursor:default"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="3" stroke-width="2"/><circle cx="24" cy="24" r="5" stroke-width="2"/></svg><span>Vidéo à venir</span></div></div>`;
+}
+
+function loadVideo(i,ytId){
+  const wrap=document.getElementById('exv-'+i);
+  if(wrap) wrap.innerHTML=`<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe>`;
+}
+
+function favSeanceId(){return S.obj+'_'+S.niv+'_'+S.seance;}
+function favSeanceSub(){
+  const o=OBJECTIFS.find(x=>x.id===S.obj);
+  const n=o.niveaux.find(x=>x.id===S.niv);
+  return o.name+' · '+n.label;
+}
+
+function rSeance(){
+  const o=OBJECTIFS.find(x=>x.id===S.obj);
+  const n=o.niveaux.find(x=>x.id===S.niv);
+  const sc=n.seances[S.seance];
+  const exos=getExos(S.obj,S.niv);
+  const fid=favSeanceId();const faved=isFav('seance',fid);
+  const heroImg=OBJ_IMGS[S.obj]||'';
+  const matHTML=sc.mat&&sc.mat.length?`<div style="padding:0 20px"><div class="sd-sec-lbl">Matériel</div><div class="sd-matos" style="margin:0 0 16px">${sc.mat.map(m=>`<div class="sd-mat">${m}</div>`).join('')}</div></div>`:'';
+  const coachHTML=sc.coach?`<div style="padding:0 20px"><div class="sd-sec-lbl">Entraîneur</div></div><div class="sd-coach"><div class="sd-coach-av">🏋️</div><div><div class="sd-coach-n">${sc.coach}</div><div class="sd-coach-t">Coach certifié</div></div></div>`:'';
+  const views=Math.floor(Math.random()*15000+2000);
+  $ct().innerHTML=`
+    <div class="sd-hero" style="background:#111">
+      <img src="${heroImg}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6">
+      <button class="sd-hero-back" onclick="S.seance=null;rApp()"><svg viewBox="0 0 18 18"><polyline points="11,3 5,9 11,15"/></svg></button>
+      <button class="sd-hero-fav ${faved?'on':''}" onclick="toggleFav('seance','${fid}','${sc.n.replace(/'/g,"\\'")}','${favSeanceSub().replace(/'/g,"\\'")}');rSeance()"><svg viewBox="0 0 20 20"><path d="M10 17.5s-7-4.5-7-9.5a4 4 0 018 0 4 4 0 018 0c0 5-7 9.5-7 9.5z"/></svg></button>
+      <div class="sd-hero-grad"></div>
+    </div>
+    <div class="sd-sheet">
+      <div class="sd-title">${sc.n}</div>
+      <div class="sd-views">${views} vues</div>
+      <div class="sd-desc-txt">${o.sub}. ${exos.length} exercices pour un entraînement complet.</div>
+      <div class="sd-tabs">
+        <button class="sd-tab on">Description</button>
+        <button class="sd-tab" style="cursor:default">Commentaires (${Math.floor(Math.random()*12+1)})</button>
+      </div>
+      <div class="sd-info-row">
+        <div class="sd-info-card"><div class="sd-info-lbl">Niveau <span class="sd-info-ic"><svg viewBox="0 0 22 22"><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="9" y="9" width="4" height="11" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></div><div class="sd-info-val">${n.label}</div></div>
+        <div class="sd-info-card"><div class="sd-info-lbl">Durée <span class="sd-info-ic"><svg viewBox="0 0 22 22"><rect x="3" y="3" width="16" height="16" rx="3"/><line x1="8" y1="8" x2="8" y2="14"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="14" y1="8" x2="14" y2="14"/></svg></span></div><div class="sd-info-val">${sc.d}</div></div>
+      </div>
+      ${matHTML}
+      ${coachHTML}
+      <div style="padding:16px 0 0"><div style="padding:0 0 12px"><span class="sd-sec-lbl">Exercices</span></div></div>
+    </div>
+    <div class="sd-exlist">${exos.map((ex,i)=>`<div class="ex-c"><div class="ex-top" onclick="toggleEx(${i})"><span class="ex-num">${String(i+1).padStart(2,'0')}</span><div class="ex-ic">${exIco(ex.ic)}</div><div class="ex-info"><div class="ex-name">${ex.n}</div><div class="ex-dose">${ex.dose}</div></div><div class="ex-chev" id="exc-${i}"><svg viewBox="0 0 14 14" stroke-width="2.5" stroke="currentColor" fill="none"><polyline points="4,5 7,8 10,5"/></svg></div></div><div id="exd-${i}" style="display:none" class="ex-detail">${exVideoHTML(ex,i)}<div class="ex-desc">${ex.desc}</div><div class="ex-tips">${ex.tips.map(t=>`<div class="ex-tip"><div class="ex-tip-dot"></div><span>${t}</span></div>`).join('')}</div></div></div>`).join('')}</div>
+    <div class="sd-cta"><button class="sd-cta-btn" onclick="startPlayer()">Commencer la session</button></div>`;
+  $ct().scrollTop=0;
+}
+
+/* =========== PLAYER ENGINE =========== */
+let PL={exos:[],exIdx:0,serie:1,totalSeries:1,phase:'work',timeLeft:0,workTime:0,restTime:10,isTime:true,reps:0,paused:false,iv:null};
+
+function parseDose(dose){
+  // "3 séries × 45 secondes" or "4 séries × 12 reps" or "3 séries × 10/jambe"
+  const serM=dose.match(/(\d+)\s*s[ée]ries?/i);
+  const secM=dose.match(/×\s*(\d+)\s*(?:secondes?|sec)/i);
+  const repM=dose.match(/×\s*(\d+)\s*(?:reps?|rep)/i);
+  const minM=dose.match(/×\s*(\d+)\s*min/i);
+  const series=serM?parseInt(serM[1]):3;
+  if(minM) return{series,isTime:true,time:parseInt(minM[1])*60};
+  if(secM) return{series,isTime:true,time:parseInt(secM[1])};
+  const repM2=dose.match(/×\s*(\d+)/);
+  const reps=repM?parseInt(repM[1]):(repM2?parseInt(repM2[1]):10);
+  return{series,isTime:false,reps};
+}
+
+function exIllus(ic){
+  const m={
+    run:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="35" r="18" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="53" x2="100" y2="110" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="75" x2="68" y2="100" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="75" x2="132" y2="90" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="110" x2="72" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="110" x2="128" y2="155" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="72" y1="148" x2="58" y2="175" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="128" y1="155" x2="148" y2="170" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="195" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Genoux hauts</text>
+    </svg>`,
+    squat:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="30" r="18" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="48" x2="100" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="60" x2="70" y2="80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="60" x2="130" y2="80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="95" x2="72" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="95" x2="128" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="72" y1="140" x2="55" y2="170" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="128" y1="140" x2="145" y2="170" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="45" y1="170" x2="75" y2="170" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="135" y1="170" x2="158" y2="170" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="195" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Dos droit · Genoux alignés</text>
+    </svg>`,
+    push:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="60" r="16" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="50" y1="76" x2="100" y2="90" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="90" x2="155" y2="105" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="75" y1="83" x2="65" y2="118" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="65" y1="118" x2="45" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="120" y1="98" x2="130" y2="130" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="130" y1="130" x2="160" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="25" y1="140" x2="65" y2="140" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="140" y1="140" x2="178" y2="140" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="100" y="175" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Corps aligné · Coudes 45°</text>
+    </svg>`,
+    plank:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="42" cy="70" r="16" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="42" y1="86" x2="130" y2="110" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="130" y1="110" x2="165" y2="125" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="70" y1="94" x2="55" y2="130" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="42" y1="130" x2="72" y2="130" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="100" y1="102" x2="105" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="150" y1="117" x2="155" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="90" y1="140" x2="120" y2="140" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="140" y1="148" x2="170" y2="148" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="100" y="178" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Abdos contractés · Respirez</text>
+    </svg>`,
+    jump:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="25" r="18" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="43" x2="100" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="60" x2="65" y2="45" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="60" x2="135" y2="45" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="95" x2="75" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="95" x2="125" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="75" y1="140" x2="60" y2="168" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="125" y1="140" x2="140" y2="168" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <polyline points="80,185 100,175 120,185" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+      <text x="100" y="198" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Explose vers le haut</text>
+    </svg>`,
+    lunge:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="28" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="90" y1="45" x2="88" y2="100" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="88" y1="65" x2="60" y2="80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="88" y1="65" x2="115" y2="75" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="88" y1="100" x2="60" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="88" y1="100" x2="130" y2="120" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="60" y1="148" x2="42" y2="172" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="130" y1="120" x2="145" y2="160" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="30" y1="172" x2="60" y2="172" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="135" y1="160" x2="160" y2="160" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="100" y="192" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Genou avant aligné</text>
+    </svg>`,
+    hip:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="115" width="50" height="12" rx="6" fill="#333"/>
+      <circle cx="55" cy="68" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="55" y1="85" x2="65" y2="108" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="65" y1="108" x2="100" y2="100" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="140" y2="115" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="140" y1="115" x2="155" y2="155" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="115" y2="145" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="145" y1="155" x2="175" y2="158" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="105" y1="145" x2="130" y2="150" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="100" y="185" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Contracte les fessiers</text>
+    </svg>`,
+    abs:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="145" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="128" x2="88" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="128" x2="112" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="88" y1="95" x2="70" y2="72" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="112" y1="95" x2="130" y2="72" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="65" cy="58" r="14" fill="none" stroke="#fff" stroke-width="4"/>
+      <line x1="70" y1="72" x2="55" y2="72" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="130" y1="72" x2="145" y2="72" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="80" y1="155" x2="60" y2="168" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="120" y1="155" x2="140" y2="168" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="192" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Expire en montant</text>
+    </svg>`,
+    dead:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="30" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="47" x2="100" y2="105" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="65" x2="68" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="65" x2="132" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="68" y1="95" x2="38" y2="130" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="132" y1="95" x2="162" y2="130" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="100" y1="105" x2="80" y2="152" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="105" x2="120" y2="152" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="65" y1="152" x2="95" y2="152" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="105" y1="152" x2="138" y2="152" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="30" y1="152" x2="170" y2="152" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".3"/>
+      <text x="100" y="178" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Dos plat · Pousse le sol</text>
+    </svg>`,
+    bench:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="115" width="160" height="12" rx="6" fill="#222"/>
+      <rect x="25" y="127" width="12" height="35" rx="4" fill="#222"/>
+      <rect x="163" y="127" width="12" height="35" rx="4" fill="#222"/>
+      <circle cx="100" cy="68" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="85" x2="100" y2="115" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="95" x2="52" y2="90" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="95" x2="148" y2="90" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="115" x2="78" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="115" x2="122" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="185" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Expire à la poussée</text>
+    </svg>`,
+    pull:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="18" width="140" height="10" rx="5" fill="#333"/>
+      <circle cx="100" cy="70" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="53" x2="60" y2="28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="53" x2="140" y2="28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="87" x2="100" y2="138" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="108" x2="72" y2="128" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="100" y1="108" x2="128" y2="128" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="100" y1="138" x2="82" y2="172" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="138" x2="118" y2="172" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="195" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Omoplates · Menton en haut</text>
+    </svg>`,
+    press:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="55" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="72" x2="100" y2="120" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="88" x2="55" y2="75" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="55" y1="75" x2="42" y2="42" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="88" x2="145" y2="75" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="145" y1="75" x2="158" y2="42" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="30" y1="42" x2="170" y2="42" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+      <line x1="100" y1="120" x2="80" y2="162" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="120" x2="120" y2="162" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="188" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Pousse vers le ciel</text>
+    </svg>`,
+    dips:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="70" width="10" height="90" rx="5" fill="#333"/>
+      <rect x="160" y="70" width="10" height="90" rx="5" fill="#333"/>
+      <rect x="25" y="62" width="60" height="10" rx="5" fill="#333"/>
+      <rect x="115" y="62" width="60" height="10" rx="5" fill="#333"/>
+      <circle cx="100" cy="45" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="62" x2="100" y2="105" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="75" x2="45" y2="72" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="75" x2="155" y2="72" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="105" x2="82" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="105" x2="118" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="100" y="180" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Coudes vers l'arrière</text>
+    </svg>`,
+    calf:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="28" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="100" y1="45" x2="100" y2="105" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="65" x2="72" y2="88" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="65" x2="128" y2="88" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="105" x2="88" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="100" y1="105" x2="112" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="88" y1="148" x2="72" y2="165" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="112" y1="148" x2="128" y2="165" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="60" y1="178" x2="90" y2="165" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="110" y1="165" x2="140" y2="178" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="100" y="198" text-anchor="middle" fill="#444" font-size="13" font-family="sans-serif">Monte haut · Descends lent</text>
+    </svg>`,
+  };
+  return m[ic]||m.run;
+}
+
+function startPlayer(){
+  const exos=getExos(S.obj,S.niv);
+  PL={exos,exIdx:0,serie:1,phase:'work',paused:false,iv:null};
+  const parsed=parseDose(exos[0].dose);
+  PL.totalSeries=parsed.series;
+  PL.isTime=parsed.isTime;
+  PL.workTime=parsed.isTime?parsed.time:0;
+  PL.reps=parsed.reps||0;
+  PL.timeLeft=PL.workTime;
+  PL.restTime=10;
+  showPlayer();
+}
+
+function showPlayer(){
+  document.getElementById('player').style.display='block';
+  document.getElementById('app').style.display='none';
+  renderPlayer();
+  if(PL.isTime&&PL.phase!=='done') startTick();
+}
+
+function quitPlayer(){
+  clearInterval(PL.iv);PL.iv=null;
+  document.getElementById('player').style.display='none';
+  document.getElementById('app').style.display='flex';
+}
+
+function startTick(){
+  clearInterval(PL.iv);
+  PL.iv=setInterval(()=>{
+    if(PL.paused)return;
+    PL.timeLeft--;
+    updateTimerDisplay();
+    if(PL.timeLeft<=0) nextPhase();
+  },1000);
+}
+
+function updateTimerDisplay(){
+  const num=document.getElementById('pl-num');
+  const fg=document.getElementById('pl-fg');
+  if(!num)return;
+  num.textContent=PL.timeLeft;
+  const total=PL.phase==='rest'?PL.restTime:PL.workTime;
+  const circ=2*Math.PI*58;
+  const offset=circ*(1-PL.timeLeft/total);
+  if(fg){fg.style.strokeDashoffset=offset;fg.className='pl-timer-fg'+(PL.phase==='rest'?' rest':'');}
+}
+
+function nextPhase(){
+  clearInterval(PL.iv);PL.iv=null;
+  if(PL.phase==='work'){
+    // go to rest if more series remain
+    if(PL.serie<PL.totalSeries||PL.exIdx<PL.exos.length-1){
+      PL.phase='rest';PL.timeLeft=PL.restTime;
+      renderPlayer();startTick();
+    } else {
+      PL.phase='done';renderPlayer();
+    }
+  } else if(PL.phase==='rest'){
+    // rest done — go to next serie or next exercise
+    if(PL.serie<PL.totalSeries){
+      PL.serie++;PL.phase='work';PL.timeLeft=PL.workTime;
+      renderPlayer();startTick();
+    } else {
+      // next exercise
+      if(PL.exIdx<PL.exos.length-1){
+        PL.exIdx++;PL.serie=1;PL.phase='work';
+        const parsed=parseDose(PL.exos[PL.exIdx].dose);
+        PL.totalSeries=parsed.series;PL.isTime=parsed.isTime;
+        PL.workTime=parsed.isTime?parsed.time:0;PL.reps=parsed.reps||0;
+        PL.timeLeft=PL.workTime;
+        renderPlayer();
+        if(PL.isTime) startTick();
+      } else {
+        PL.phase='done';renderPlayer();
+      }
+    }
+  }
+}
+
+function nextRep(){
+  // For rep-based: manually advance serie
+  if(PL.serie<PL.totalSeries){
+    PL.phase='rest';PL.timeLeft=PL.restTime;
+    renderPlayer();startTick();
+  } else if(PL.exIdx<PL.exos.length-1){
+    PL.exIdx++;PL.serie=1;PL.phase='work';
+    const parsed=parseDose(PL.exos[PL.exIdx].dose);
+    PL.totalSeries=parsed.series;PL.isTime=parsed.isTime;
+    PL.workTime=parsed.isTime?parsed.time:0;PL.reps=parsed.reps||0;
+    PL.timeLeft=PL.workTime;
+    renderPlayer();
+    if(PL.isTime) startTick();
+  } else {
+    PL.phase='done';renderPlayer();
+  }
+}
+
+function restNextRep(){
+  clearInterval(PL.iv);PL.iv=null;
+  if(PL.serie<PL.totalSeries){
+    PL.serie++;PL.phase='work';PL.timeLeft=PL.workTime;
+    renderPlayer();
+    if(PL.isTime) startTick();
+  } else if(PL.exIdx<PL.exos.length-1){
+    PL.exIdx++;PL.serie=1;PL.phase='work';
+    const parsed=parseDose(PL.exos[PL.exIdx].dose);
+    PL.totalSeries=parsed.series;PL.isTime=parsed.isTime;
+    PL.workTime=parsed.isTime?parsed.time:0;PL.reps=parsed.reps||0;
+    PL.timeLeft=PL.workTime;
+    renderPlayer();
+    if(PL.isTime) startTick();
+  } else {
+    PL.phase='done';renderPlayer();
+  }
+}
+
+function togglePause(){
+  PL.paused=!PL.paused;
+  const btn=document.getElementById('pl-pause-btn');
+  if(btn){
+    btn.innerHTML=PL.paused
+      ?`<svg viewBox="0 0 18 18" width="18" height="18" stroke="#fff" stroke-width="2" fill="none"><polygon points="5,3 15,9 5,15" fill="#fff" stroke="none"/></svg>`
+      :`<svg viewBox="0 0 18 18" width="18" height="18" stroke="#fff" stroke-width="2" fill="none"><line x1="5" y1="3" x2="5" y2="15"/><line x1="13" y1="3" x2="13" y2="15"/></svg>`;
+  }
+}
+
+function renderPlayer(){
+  const el=document.getElementById('player');
+  if(PL.phase==='done'){
+    /* Sauvegarde auto dans l'historique */
+    if(!PL.saved){
+      PL.saved=true;
+      const o=OBJECTIFS.find(x=>x.id===S.obj);
+      const n=o?o.niveaux.find(x=>x.id===S.niv):null;
+      const sc=n?n.seances[S.seance]:null;
+      addHist({
+        name:sc?sc.n:'Séance',
+        prog:o?o.name:'',
+        dur:sc?parseInt(sc.d):0,
+        cal:sc&&sc.cal?sc.cal:Math.round(parseInt(sc?sc.d:'20')*8),
+        date:Date.now()
+      });
+    }
+    const st=getTotalStats();
+    el.innerHTML=`<div class="pl" style="background:#0D0D0D">
+      <div class="pl-done">
+        <div style="font-size:72px;margin-bottom:24px">🏆</div>
+        <div class="pl-done-t">Séance terminée !</div>
+        <div class="pl-done-s">Tu as complété tous les exercices.<br>Prends 5 minutes pour t'étirer.</div>
+        <div style="display:flex;gap:12px;margin-bottom:32px;width:100%">
+          <div style="flex:1;background:#111;border-radius:12px;padding:14px;text-align:center;border:0.5px solid #1C1C1C"><div style="font-size:24px;font-weight:900">${st.total}</div><div style="font-size:10px;color:#444;margin-top:4px;text-transform:uppercase;letter-spacing:1px">Séances</div></div>
+          <div style="flex:1;background:#111;border-radius:12px;padding:14px;text-align:center;border:0.5px solid #1C1C1C"><div style="font-size:24px;font-weight:900">🔥${getStreak()}</div><div style="font-size:10px;color:#444;margin-top:4px;text-transform:uppercase;letter-spacing:1px">Streak</div></div>
+        </div>
+        <button class="pl-done-btn" onclick="quitPlayer()">Retour à la séance</button>
+      </div>
+    </div>`;
+    return;
+  }
+  const ex=PL.exos[PL.exIdx];
+  const totalEx=PL.exos.length;
+  const progPct=Math.round(((PL.exIdx+(PL.serie-1)/PL.totalSeries)/(totalEx))*100);
+  const circ=2*Math.PI*58;
+  const isRest=PL.phase==='rest';
+  let timerHTML='';
+  if(PL.isTime||isRest){
+    const total=isRest?PL.restTime:PL.workTime;
+    const offset=circ*(1-PL.timeLeft/total);
+    timerHTML=`<div class="pl-timer-wrap">
+      <svg class="pl-timer-svg" viewBox="0 0 130 130">
+        <circle class="pl-timer-bg" cx="65" cy="65" r="58"/>
+        <circle id="pl-fg" class="pl-timer-fg${isRest?' rest':''}" cx="65" cy="65" r="58"
+          stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+      </svg>
+      <div class="pl-timer-num" id="pl-num">${PL.timeLeft}</div>
+    </div>`;
+  } else {
+    timerHTML=`<div style="text-align:center;margin-bottom:28px">
+      <div class="pl-rep-badge">${PL.reps}</div>
+      <div class="pl-rep-label">répétitions</div>
+    </div>`;
+  }
+  const mainBtn=isRest
+    ?`<button class="pl-btn-main rest-btn" onclick="restNextRep()">Passer le repos</button>`
+    :(PL.isTime
+      ?`<button class="pl-btn-main" onclick="nextPhase()">Exercice suivant</button>`
+      :`<button class="pl-btn-main" onclick="nextRep()">Série terminée ✓</button>`);
+
+  el.innerHTML=`<div class="pl">
+    <div class="pl-top">
+      <button class="pl-quit" onclick="quitPlayer()">✕ Quitter</button>
+      <div style="font-size:12px;color:#383838">${PL.exIdx+1} / ${totalEx} exercices</div>
+    </div>
+    <div class="pl-prog-bar"><div class="pl-prog-fill" style="width:${progPct}%"></div></div>
+    <div class="pl-body">
+      <div class="pl-phase ${isRest?'rest':'work'}">${isRest?'REPOS · '+PL.timeLeft+'s':`SÉRIE ${PL.serie} / ${PL.totalSeries}`}</div>
+      <div class="pl-exname">${isRest?'Récupère':''+ex.n}</div>
+      <div class="pl-serie">${isRest?'Prochaine série dans...':ex.dose}</div>
+      ${(!isRest && ex.yt)?`<div class="pl-video-wrap"><iframe src="https://www.youtube.com/embed/${ex.yt}?rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${ex.yt}&mute=1&autoplay=1" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe></div>`:`<div class="pl-illus" style="opacity:${isRest?.3:1};transition:opacity .4s">${exIllus(isRest?'plank':ex.ic)}</div>`}
+      ${timerHTML}
+    </div>
+    <div class="pl-btn-row" style="padding:0 20px 24px">
+      ${mainBtn}
+      ${(PL.isTime||isRest)?`<button class="pl-btn-pause" id="pl-pause-btn" onclick="togglePause()">
+        <svg viewBox="0 0 18 18" width="18" height="18" stroke="#fff" stroke-width="2" fill="none"><line x1="5" y1="3" x2="5" y2="15"/><line x1="13" y1="3" x2="13" y2="15"/></svg>
+      </button>`:''}
+    </div>
+  </div>`;
+}
+
+function rCs(){
+  const tags=['TOUT','RÉCUPÉRATION','MENTAL','TECHNIQUE','SOMMEIL'];
+  const list=S.fil==='TOUT'?CONSEILS:CONSEILS.filter(c=>c.tag===S.fil);
+  $ct().innerHTML=`<div class="cs-hd"><div class="cs-title">Conseils</div></div><div class="cs-filt">${tags.map(t=>`<button class="cs-f ${S.fil===t?'on':''}" onclick="setFil('${t}')">${t}</button>`).join('')}</div><div class="cs-list">${list.map(c=>`<div class="cs-c" onclick="openConseil(${c.id})"><div class="cs-th"><svg viewBox="0 0 22 22" stroke-width="1.5" stroke="currentColor" fill="none">${csIco(c.ic)}</svg></div><div style="flex:1"><div class="cs-tag">${c.tag}</div><div class="cs-n">${c.t}</div><div class="cs-rd">${c.r} de lecture</div></div><svg style="flex-shrink:0" width="16" height="16" viewBox="0 0 16 16" stroke-width="2" stroke="#2A2A2A" fill="none"><polyline points="6,3 11,8 6,13"/></svg></div>`).join('')}</div>`;
+}
+function setFil(f){S.fil=f;rCs();}
+function openConseil(id){S.conseil=id;rApp();}
+function rConseil(){
+  const c=CONSEILS.find(x=>x.id===S.conseil);
+  $ct().innerHTML=`
+    <div style="padding:20px 20px 0">
+      <button class="bk-btn" onclick="S.conseil=null;rApp()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg>Retour</button>
+      <div style="font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:18px 0 10px;padding:4px 12px;border-radius:20px;display:inline-block;background:#1A1A1A;color:#888">${c.tag}</div>
+      <div style="font-size:24px;font-weight:900;letter-spacing:-1.2px;line-height:1.15;margin-bottom:8px">${c.t}</div>
+      <div style="font-size:12px;color:#444;margin-bottom:28px">${c.r} de lecture</div>
+      <div style="font-size:14px;color:#888;line-height:1.8;margin-bottom:28px">${c.contenu}</div>
+      <div style="font-size:10px;letter-spacing:3px;color:#383838;text-transform:uppercase;margin-bottom:16px">Points clés</div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-bottom:110px">
+        ${c.tips.map((t,i)=>`
+          <div style="display:flex;gap:14px;align-items:flex-start;background:#111;border-radius:13px;padding:16px;border:0.5px solid #1C1C1C">
+            <div style="width:24px;height:24px;background:#1A1A1A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:800;color:#444">${String(i+1).padStart(2,'0')}</div>
+            <div style="font-size:13px;color:#aaa;line-height:1.65">${t}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  $ct().scrollTop=0;
+}
+
+function setPfTab(t){S.pfTab=t;rPf();}
+
+function fmtDate(ts){
+  const d=new Date(ts);const now=new Date();const diff=Math.floor((now-d)/86400000);
+  if(diff===0)return "Aujourd'hui";if(diff===1)return 'Hier';
+  if(diff<7)return 'Il y a '+diff+' jours';
+  return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+}
+
+function rPfStats(){
+  const st=getTotalStats();const streak=getStreak();const week=getWeekDays();
+  return `<div class="pf-streak">
+    <div class="pf-streak-top"><div><div class="pf-streak-num">${streak}</div><div class="pf-streak-lbl">jours de suite</div></div><div class="pf-streak-fire">🔥</div></div>
+    <div class="pf-streak-days">${week.map(d=>`<div class="pf-streak-day"><div class="pf-streak-dot ${d.done?'done':''}">${d.done?'✓':''}</div><div class="pf-streak-dlbl">${d.label}</div></div>`).join('')}</div>
+  </div>
+  <div class="pf-sts">
+    <div class="pf-st"><div class="pf-sv">${st.total}</div><div class="pf-sl">Séances</div></div>
+    <div class="pf-st"><div class="pf-sv">${streak}</div><div class="pf-sl">Jours de suite</div></div>
+    <div class="pf-st"><div class="pf-sv">${st.mins>=60?Math.floor(st.mins/60)+'h':st.mins+'m'}</div><div class="pf-sl">Temps total</div></div>
+    <div class="pf-st"><div class="pf-sv">${st.cals>=1000?(st.cals/1000).toFixed(1)+'k':st.cals}</div><div class="pf-sl">Calories</div></div>
+  </div>
+  <div class="pf-sec"><div class="pf-sec-t">Rappels</div></div>
+  <div class="pf-tgl"><span style="font-size:14px;font-weight:500">Rappels d'entraînement</span><button class="pf-sw ${S.rappels?'on':''}" onclick="S.rappels=!S.rappels;rPf()"><div class="pf-sw-k"></div></button></div>
+  <button class="pf-out" onclick="localStorage.clear();location.reload()">Réinitialiser les données</button>`;
+}
+
+function rPfHist(){
+  const h=getHist();
+  if(!h.length)return `<div class="pf-empty"><div class="pf-empty-ic">📋</div>Aucune séance enregistrée.<br>Commence un entraînement !</div>`;
+  return `<div class="pf-sec"><div class="pf-sec-t">Historique des séances</div></div>
+  <div class="pf-hist" style="padding:0 20px 110px">${h.map(x=>`<div class="pf-hi">
+    <div class="pf-hi-ic">💪</div>
+    <div class="pf-hi-info"><div class="pf-hi-n">${x.name}</div><div class="pf-hi-d">${fmtDate(x.date)}</div><div class="pf-hi-prog">${x.prog||''}</div></div>
+    <div class="pf-hi-right"><div class="pf-hi-dur">${x.dur} min</div><div class="pf-hi-cal">${x.cal||'—'} kcal</div></div>
+  </div>`).join('')}</div>`;
+}
+
+function rPfFavs(){
+  const favs=getFavs();
+  if(!favs.length)return `<div class="pf-empty"><div class="pf-empty-ic">❤️</div>Aucun favori pour l'instant.<br>Appuie sur le cœur d'une séance<br>pour la sauvegarder ici.</div>`;
+  return `<div class="pf-sec"><div class="pf-sec-t">Mes favoris</div></div>
+  <div class="pf-fav-list">${favs.map(f=>`<div class="pf-fav-c">
+    <div class="pf-hi-ic">${f.type==='seance'?'🏋️':'⭐'}</div>
+    <div class="pf-fav-info"><div class="pf-fav-n">${f.name}</div><div class="pf-fav-sub">${f.sub||''}</div></div>
+    <button class="fav-btn on" onclick="toggleFav('${f.type}','${f.id}','${f.name.replace(/'/g,"\\'")}','${(f.sub||'').replace(/'/g,"\\'")}');rPf()"><svg viewBox="0 0 20 20"><path d="M10 17.5s-7-4.5-7-9.5a4 4 0 018 0 4 4 0 018 0c0 5-7 9.5-7 9.5z"/></svg></button>
+  </div>`).join('')}</div>`;
+}
+
+function rPf(){
+  const tabs=[{id:'stats',l:'Stats'},{id:'hist',l:'Historique'},{id:'favs',l:'Favoris'}];
+  let content='';
+  if(S.pfTab==='stats')content=rPfStats();
+  else if(S.pfTab==='hist')content=rPfHist();
+  else content=rPfFavs();
+  $ct().innerHTML=`<div class="pf-hd"><div class="pf-av">GD</div><div class="pf-nm">Gabrielle Dadie</div><div class="pf-si">Membre depuis Janvier 2025</div></div>
+  <div class="pf-tabs">${tabs.map(t=>`<button class="pf-tab ${S.pfTab===t.id?'on':''}" onclick="setPfTab('${t.id}')">${t.l}</button>`).join('')}</div>
+  ${content}`;
+}
+
+// Afficher l'heure réelle
+function updateTime(){
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const el=document.querySelector('#sb span');
+  if(el)el.textContent=h+':'+m;
+}
+updateTime();
+setInterval(updateTime,30000);
+
+render();
+</script>
+</body>
+</html>
